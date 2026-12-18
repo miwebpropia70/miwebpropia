@@ -95,6 +95,10 @@
     if (inList) html += '</ul>';
 
     return html
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<)]+?)([.,;:!?]?(?=[\s<)]|$))/g, (_, label, mdUrl, bareUrl, trail) => {
+        if (mdUrl) return `<a href="${mdUrl}" target="_blank" rel="noopener" class="text-[#00FF87] underline break-all">${label}</a>`;
+        return `<a href="${bareUrl}" target="_blank" rel="noopener" class="text-[#00FF87] underline break-all">${bareUrl}</a>${trail || ''}`;
+      })
       .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
       .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<em>$2</em>')
       .replace(/^#+\s*/gm, '');
