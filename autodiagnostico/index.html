@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de fugas de captación por WhatsApp — MiWebpropia.com</title>
+<meta name="description" content="Autodiagnóstico gratuito de 3 minutos: descubre tu puntuación de captación y tus 3 fugas principales por WhatsApp.">
+<style>
+:root{--bg:#0b1220;--card:#121c30;--card2:#182540;--text:#f4f7ff;--muted:#b9c4dd;--accent:#25d366;--accent2:#38bdf8;--warn:#fbbf24;--bad:#fb7185;--line:#26365a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#164e63,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}.brand{font-weight:800;letter-spacing:.04em;color:var(--accent2);text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:10px 0 12px}.sub{color:var(--muted);font-size:18px;line-height:1.5}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.progress{height:10px;background:#0a1020;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.step{color:var(--muted);font-size:14px;margin:14px 0 4px}h2{font-size:24px;line-height:1.25;margin:6px 0 16px}
+.opts{display:grid;gap:10px}.opt{width:100%;text-align:left;background:#0d1730;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;cursor:pointer}.opt:hover,.opt:focus{border-color:var(--accent);outline:none}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;margin-top:16px;font-size:15px}
+.score{font-size:64px;font-weight:900;line-height:1}.score small{font-size:22px;color:var(--muted)}
+.badge{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:700;margin:10px 0}.alta{background:rgba(251,113,133,.16);color:#fda4af}.media{background:rgba(251,191,36,.16);color:#fcd34d}.baja{background:rgba(37,211,102,.16);color:#86efac}
+.leak{background:#0d1730;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.leak b{display:block;margin-bottom:4px}.leak span{color:var(--muted);line-height:1.45}
+.locked{position:relative;overflow:hidden}.locked ul{filter:blur(3px);opacity:.55;user-select:none;line-height:1.9}
+.cta{display:block;text-align:center;background:var(--accent);color:#052e16;font-weight:900;text-decoration:none;border-radius:14px;padding:16px;font-size:18px;margin-top:18px}
+.secondary{display:block;width:100%;text-align:center;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:16px;margin-top:10px;cursor:pointer}
+.note{color:var(--muted);font-size:14px;line-height:1.55}.hidden{display:none}
+label.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);line-height:1.45;margin-top:16px;font-size:15px}input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">MiWebpropia.com</div>
+<h1>Detector de fugas de captación por WhatsApp</h1>
+<p class="sub">Responde 9 preguntas en unos 3 minutos y descubre tu puntuación y tus 3 fugas principales. Sin registro: tus respuestas se quedan en tu navegador hasta que tú decidas enviarlas por WhatsApp.</p>
+
+<section class="card" id="quiz">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="step" id="step"></p>
+<h2 id="question"></h2>
+<div class="opts" id="opts"></div>
+<button class="back hidden" id="back" type="button">← Volver</button>
+</section>
+
+<section class="card hidden" id="result" aria-live="polite">
+<p class="step">Tu resultado parcial</p>
+<div class="score"><span id="scoreNum">0</span><small>/100</small></div>
+<div class="badge" id="badge"></div>
+<p class="sub" id="summary"></p>
+<h2>Tus 3 fugas principales</h2>
+<div id="leaks"></div>
+<p class="note" id="hours"></p>
+<div class="locked">
+<h2>Tu plan de corrección incluye</h2>
+<ul>
+<li>Qué automatizar primero en tu caso concreto</li>
+<li>Guiones de respuesta para tus preguntas frecuentes</li>
+<li>Reglas de derivación a una persona</li>
+<li>Si encajas en el piloto de 7 días y con qué alcance</li>
+</ul>
+</div>
+<p class="note">Esa parte la revisamos contigo en el diagnóstico gratuito de 20 minutos, con tu caso real. No prometemos ventas: te mostramos qué se puede ordenar y qué no.</p>
+<label class="consent"><input type="checkbox" id="consent"><span>Quiero enviar mi resultado por WhatsApp y que me respondan sobre el diagnóstico gratuito.</span></label>
+<a class="cta" id="wa" href="#" target="_blank" rel="noopener">Quiero ver mi plan de corrección</a>
+<button class="secondary" id="copy" type="button">Copiar mi resultado</button>
+<button class="secondary" id="restart" type="button">Repetir el autodiagnóstico</button>
+</section>
+<p class="note" style="margin-top:18px">Autodiagnóstico orientativo basado en tus respuestas. La estimación de horas usa supuestos visibles en el resultado y no es una garantía de ahorro ni de ingresos.</p>
+</main>
+<script>
+const WA="573042489168";
+const QUESTIONS=[
+{id:"sector",q:"¿Qué tipo de negocio tienes?",opts:[
+["Academia, profesor o formación",null],["Clínica o salud",null],["Inmobiliaria",null],["Taller o servicio local",null],["Consultoría o profesional independiente",null],["Otro negocio de servicios",null]]},
+{id:"volumen",q:"¿Cuántas consultas recibes por WhatsApp o web en una semana normal?",opts:[
+["Menos de 10",5],["Entre 10 y 30",20],["Entre 31 y 80",55],["Entre 81 y 200",140],["Más de 200",260]]},
+{id:"respuesta",q:"¿Cuánto tardas normalmente en dar la primera respuesta útil?",max:18,leak:["Respuesta lenta","Cada hora de espera enfría al interesado: muchos escriben a varios negocios y compra el que responde primero."],opts:[
+["Menos de 5 minutos",18],["Menos de 1 hora",14],["El mismo día",8],["Al día siguiente",3],["A veces quedan sin responder",0]]},
+{id:"fuera",q:"¿Qué pasa cuando escriben fuera de tu horario?",max:18,leak:["Fuera de horario sin cobertura","Las consultas de la noche y el fin de semana quedan esperando justo cuando el cliente está decidiendo."],opts:[
+["Un agente responde, captura datos y avisa",18],["Hay un mensaje automático útil con siguiente paso",10],["Solo un saludo automático genérico",5],["Nada: esperan a que abra",0]]},
+{id:"repetidas",q:"¿Qué parte de las consultas son preguntas repetidas (precio, horario, ubicación, requisitos)?",max:14,leak:["Preguntas repetidas a mano","Estás gastando tiempo de persona en respuestas que podrían estar aprobadas y listas."],opts:[
+["Menos del 20%",14],["Entre 20% y 40%",10],["Entre 40% y 60%",6],["Más del 60%",2]]},
+{id:"seguimiento",q:"Si un interesado no compra hoy, ¿haces seguimiento?",max:14,leak:["Sin seguimiento ordenado","Interesados que ya preguntaron se enfrían porque nadie vuelve a ellos con permiso y en el momento justo."],opts:[
+["Sí, con un sistema y fechas",14],["A veces, manualmente",8],["Solo si vuelve a escribir",3],["No hago seguimiento",0]]},
+{id:"registro",q:"¿Dónde quedan registrados los interesados?",max:14,leak:["Interesados sin registro","Si el lead vive solo en el chat, se pierde entre conversaciones y no puedes medir ni recuperar nada."],opts:[
+["En un CRM o sistema de leads",14],["En una hoja de cálculo",8],["En el chat o la agenda del teléfono",3],["No se registran",0]]},
+{id:"captura",q:"¿Qué datos capturas antes de pasar a una persona?",max:12,leak:["Captura incompleta","Sin nombre, necesidad y contacto ordenados, cada conversación empieza de cero."],opts:[
+["Nombre, necesidad, contacto y urgencia",12],["Algunos datos, según la conversación",7],["Solo lo que quede en el chat",2]]},
+{id:"derivacion",q:"¿Tienes reglas claras de cuándo debe intervenir una persona?",max:10,leak:["Derivación a humano sin reglas","Sin reglas, o el cliente queda atrapado en un bot o tu equipo interrumpe todo el día."],opts:[
+["Sí, están definidas y se cumplen",10],["Depende de quién atienda",6],["No están definidas",2]]}
+];
+let i=0;const answers={};
+const $=id=>document.getElementById(id);
+function render(){
+ const item=QUESTIONS[i];
+ $("bar").style.width=(i/QUESTIONS.length*100)+"%";
+ $("step").textContent="Pregunta "+(i+1)+" de "+QUESTIONS.length;
+ $("question").textContent=item.q;
+ $("back").classList.toggle("hidden",i===0);
+ $("opts").innerHTML="";
+ item.opts.forEach(([label,value])=>{
+  const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=label;
+  b.onclick=()=>{answers[item.id]={label,value};i++;i<QUESTIONS.length?render():showResult();};
+  $("opts").appendChild(b);
+ });
+}
+$("back").onclick=()=>{if(i>0){i--;render();}};
+function showResult(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const scored=QUESTIONS.filter(q=>q.max);
+ const score=scored.reduce((s,q)=>s+(answers[q.id].value||0),0);
+ const band=score<45?"alta":score<70?"media":"baja";
+ $("scoreNum").textContent=score;
+ const badge=$("badge");badge.className="badge "+band;
+ badge.textContent=band==="alta"?"Fuga alta: estás perdiendo interesados":band==="media"?"Fuga media: hay margen claro de mejora":"Fuga baja: tu captación está bastante ordenada";
+ $("summary").textContent="Sector: "+answers.sector.label+" · Consultas/semana: "+answers.volumen.label+". Esto es lo que tus respuestas muestran hoy.";
+ const leaks=scored.map(q=>({q,ratio:(answers[q.id].value||0)/q.max}))
+   .sort((a,b)=>a.ratio-b.ratio).slice(0,3);
+ $("leaks").innerHTML=leaks.map(({q})=>'<div class="leak"><b>'+q.leak[0]+'</b><span>'+q.leak[1]+'</span></div>').join("");
+ const repPct={"Menos del 20%":.15,"Entre 20% y 40%":.30,"Entre 40% y 60%":.50,"Más del 60%":.70}[answers.repetidas.label]||.3;
+ const hours=answers.volumen.value*repPct*4/60*4.33;
+ const lo=Math.max(1,Math.round(hours*.7)),hi=Math.max(lo+1,Math.round(hours*1.3));
+ $("hours").textContent="Estimación orientativa: podrías estar dedicando unas "+lo+"–"+hi+" horas al mes a preguntas repetidas (supuesto: 4 minutos por consulta repetida, según tu volumen y porcentaje declarados).";
+ const msg="AGENTE Quiero mi plan de corrección. Hice el autodiagnóstico de MiWebpropia.com: "+score+"/100 (fuga "+band+"). Sector: "+answers.sector.label+". Consultas/semana: "+answers.volumen.label+". Mis 3 fugas: "+leaks.map(x=>x.q.leak[0]).join("; ")+". Quiero el diagnóstico gratuito de 20 minutos.";
+ const wa=$("wa");
+ function sync(){const ok=$("consent").checked;wa.href=ok?"https://wa.me/"+WA+"?text="+encodeURIComponent(msg):"#";wa.style.opacity=ok?"1":".45";wa.setAttribute("aria-disabled",String(!ok));}
+ $("consent").onchange=sync;sync();
+ wa.onclick=e=>{if(!$("consent").checked){e.preventDefault();alert("Marca primero la casilla para enviar tu resultado por WhatsApp.");}};
+ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("copy").textContent="Resultado copiado ✓";}catch(e){$("copy").textContent="No se pudo copiar";}};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("restart").onclick=()=>{i=0;Object.keys(answers).forEach(k=>delete answers[k]);$("consent").checked=false;$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();};
+render();
+</script>
+</body>
+</html>

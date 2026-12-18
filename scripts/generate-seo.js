@@ -13,6 +13,7 @@ const TODAY = new Date().toISOString().split('T')[0];
 const PAGES = [
   { url: '/', changefreq: 'weekly', priority: '1.0' },
   { url: '/piloto-agente-ia/', changefreq: 'weekly', priority: '0.9' },
+  { url: '/autodiagnostico/', changefreq: 'weekly', priority: '0.9' },
   { url: '/#servicios', changefreq: 'monthly', priority: '0.9' },
   { url: '/#contacto', changefreq: 'monthly', priority: '0.9' },
   { url: '/#empatia', changefreq: 'monthly', priority: '0.7' },
