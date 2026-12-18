@@ -52,7 +52,7 @@ footer{background:var(--navy);color:#c7d7e6;padding:36px 0}.status{font-weight:7
 <li>Entrega en 7 días laborables desde que entregas la información</li>
 <li>Derivación a humano cuando haga falta</li>
 </ul>
-<p class="small">Pago: <span class="placeholder">[ENLACE_O_DATOS_DE_PAGO]</span></p>
+<p class="small">Pago del anticipo: <strong>PayPal — pedro.pintopena70@gmail.com</strong></p>
 </aside>
 </div></div></header>
 
@@ -96,16 +96,15 @@ footer{background:var(--navy);color:#c7d7e6;padding:36px 0}.status{font-weight:7
 <div>
 <h2>Reserva tu diagnóstico gratuito de 20 minutos</h2>
 <p>Cuéntanos qué vendes y cómo te llegan las consultas. Solo usaremos tus datos para responder a esta solicitud y, si lo autorizas expresamente, enviarte seguimiento comercial relacionado.</p>
-<div class="notice">
-<p><strong>Configuración pendiente del propietario:</strong></p>
+<div class="card">
+<p><strong>Canales directos y pago del piloto:</strong></p>
 <ul>
-<li>WhatsApp comercial: <span class="placeholder">+57 304 248 9168</span></li>
-<li>Agenda: <span class="placeholder">[URL_AGENDA]</span></li>
-<li>Destino del formulario: <span class="placeholder">[ENDPOINT_FORMULARIO]</span></li>
-<li>Pago del anticipo: <span class="placeholder">[ENLACE_O_DATOS_DE_PAGO]</span></li>
+<li><strong>WhatsApp comercial:</strong> <a href="https://wa.me/573042489168?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito%20de%2020%20minutos%20del%20Piloto%20Agente%20Captador%20IA." target="_blank" rel="noopener">+57 304 248 9168</a></li>
+<li><strong>Correo:</strong> <a href="mailto:miwebpropia@gmail.com">miwebpropia@gmail.com</a></li>
+<li><strong>Pago del anticipo (US$249):</strong> PayPal — <strong>pedro.pintopena70@gmail.com</strong></li>
 </ul>
 </div>
-<p><a class="btn" id="bookingBtn" href="#diagnostico">Abrir agenda</a></p>
+<p><a class="btn" id="bookingBtn" href="#diagnostico">Agendar por WhatsApp</a></p>
 </div>
 <div class="card">
 <form id="interestForm" novalidate>
@@ -145,12 +144,13 @@ footer{background:var(--navy);color:#c7d7e6;padding:36px 0}.status{font-weight:7
 <footer><div class="wrap"><strong>Imperio Digital</strong><br>Webs y agentes de IA para captación por WhatsApp y web.<br><span class="small">Sitio: https://miwebpropia.com/</span></div></footer>
 
 <script>
-// CONFIGURACIÓN DEL PROPIETARIO: completar antes de publicar.
+// CONFIGURACIÓN DEL PROPIETARIO
 const CONFIG = {
-  whatsappNumber: "573042489168", // Ejemplo: "34600111222" sin + ni espacios
-  bookingUrl: "",     // URL de agenda
-  formEndpoint: "",   // Endpoint POST que reciba JSON
-  paymentUrl: ""      // Enlace de pago del anticipo
+  whatsappNumber: "573042489168",
+  bookingUrl: "https://wa.me/573042489168?text=" + encodeURIComponent("Hola, quiero agendar un diagnóstico gratuito de 20 minutos del Piloto Agente Captador IA."),
+  formEndpoint: "https://formsubmit.co/ajax/miwebpropia@gmail.com", // Alternativa Formspree: "https://formspree.io/f/TU_ID"
+  paymentInfo: "PayPal: pedro.pintopena70@gmail.com",
+  paymentUrl: ""
 };
 const statusEl = document.getElementById('formStatus');
 function setLink(id, url, fallbackText){
@@ -158,8 +158,8 @@ function setLink(id, url, fallbackText){
   if(url){el.href=url; if(id==='whatsappHero'||id==='bookingBtn'){el.target='_blank';el.rel='noopener';}}
   else{el.addEventListener('click',e=>{e.preventDefault();statusEl.textContent=fallbackText;document.getElementById('diagnostico').scrollIntoView({behavior:'smooth'});});}
 }
-setLink('whatsappHero', CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hola, quiero un diagnóstico gratuito del Piloto Agente Captador IA.')}` : '', 'WhatsApp pendiente de configurar por el propietario.');
-setLink('bookingBtn', CONFIG.bookingUrl, 'Agenda pendiente de configurar por el propietario.');
+setLink('whatsappHero', CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hola, quiero un diagnóstico gratuito del Piloto Agente Captador IA.')}` : '', 'WhatsApp pendiente de configurar.');
+setLink('bookingBtn', CONFIG.bookingUrl, 'Agenda pendiente de configurar.');
 document.getElementById('interestForm').addEventListener('submit', async (e)=>{
   e.preventDefault();
   const form=e.currentTarget;
@@ -170,19 +170,34 @@ document.getElementById('interestForm').addEventListener('submit', async (e)=>{
   data.consentMarketing=document.getElementById('consentMarketing').checked;
   data.source='landing-piloto-agente-ia';
   data.submittedAt=new Date().toISOString();
+  data._subject='Nuevo diagnóstico — Piloto Agente Captador IA';
+  data._template='table';
+  if(data.email) data._replyto=data.email;
   if(!CONFIG.formEndpoint){
-    statusEl.textContent='Formulario listo, pero aún falta configurar el destino de envío por el propietario. No se envió ningún dato.';
+    statusEl.textContent='Formulario pendiente de configurar. Escríbenos por WhatsApp o al correo indicado.';
     console.info('Datos no enviados; falta formEndpoint:', data);
     return;
   }
+  const submitBtn=form.querySelector('button[type="submit"]');
+  if(submitBtn) submitBtn.disabled=true;
   statusEl.textContent='Enviando…';
   try{
-    const res=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(!res.ok) throw new Error('HTTP '+res.status);
+    const res=await fetch(CONFIG.formEndpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    });
+    const result=await res.json().catch(()=>({}));
+    if(!res.ok || result.success===false || result.success==='false'){
+      throw new Error(result.message || ('HTTP '+res.status));
+    }
     form.reset();
     statusEl.textContent='Gracias. Recibimos tu solicitud y te responderemos por el canal indicado.';
   }catch(err){
-    statusEl.textContent='No pudimos enviar el formulario. Inténtalo de nuevo o usa el canal de contacto configurado.';
+    console.error('Error al enviar formulario:', err);
+    statusEl.textContent='No pudimos enviar el formulario en este momento. Inténtalo de nuevo o escríbenos por WhatsApp (+57 304 248 9168).';
+  }finally{
+    if(submitBtn) submitBtn.disabled=false;
   }
 });
 </script>
