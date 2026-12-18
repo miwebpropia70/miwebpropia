@@ -63,8 +63,27 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Check if file exists
+  // Check if file exists (or directory with index.html)
   fs.stat(filePath, (err, stats) => {
+    const serveFile = (targetPath) => {
+      const ext = path.extname(targetPath).toLowerCase();
+      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+      res.statusCode = 200;
+      res.setHeader('Content-Type', contentType);
+      fs.createReadStream(targetPath).pipe(res);
+    };
+
+    if (!err && stats.isDirectory()) {
+      const indexInDir = path.join(filePath, 'index.html');
+      return fs.stat(indexInDir, (dirErr, dirStats) => {
+        if (!dirErr && dirStats.isFile()) {
+          return serveFile(indexInDir);
+        }
+        return serveFile(path.join(__dirname, 'index.html'));
+      });
+    }
+
     if (err || !stats.isFile()) {
       // Fallback to index.html for SPA routing if path doesn't have an extension
       if (!path.extname(pathname)) {
@@ -77,12 +96,7 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-    res.statusCode = 200;
-    res.setHeader('Content-Type', contentType);
-    fs.createReadStream(filePath).pipe(res);
+    serveFile(filePath);
   });
 });
 
