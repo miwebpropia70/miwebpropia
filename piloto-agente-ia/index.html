@@ -172,6 +172,8 @@ document.getElementById('interestForm').addEventListener('submit', async (e)=>{
   data.submittedAt=new Date().toISOString();
   data._subject='Nuevo diagnóstico — Piloto Agente Captador IA';
   data._template='table';
+  data._captcha='false';
+  data._url=window.location.href;
   if(data.email) data._replyto=data.email;
   if(!CONFIG.formEndpoint){
     statusEl.textContent='Formulario pendiente de configurar. Escríbenos por WhatsApp o al correo indicado.';
@@ -189,13 +191,19 @@ document.getElementById('interestForm').addEventListener('submit', async (e)=>{
     });
     const result=await res.json().catch(()=>({}));
     if(!res.ok || result.success===false || result.success==='false'){
+      console.warn('Respuesta del servidor de formularios:', res.status, result);
       throw new Error(result.message || ('HTTP '+res.status));
     }
     form.reset();
     statusEl.textContent='Gracias. Recibimos tu solicitud y te responderemos por el canal indicado.';
   }catch(err){
     console.error('Error al enviar formulario:', err);
-    statusEl.textContent='No pudimos enviar el formulario en este momento. Inténtalo de nuevo o escríbenos por WhatsApp (+57 304 248 9168).';
+    const msg=String(err.message||'');
+    if(/activat/i.test(msg)){
+      statusEl.textContent='El formulario está pendiente de activación por correo. Revisa la bandeja (y Spam/Promociones) de miwebpropia@gmail.com o escríbenos por WhatsApp (+57 304 248 9168).';
+    }else{
+      statusEl.textContent='No pudimos enviar el formulario en este momento. Inténtalo de nuevo o escríbenos por WhatsApp (+57 304 248 9168).';
+    }
   }finally{
     if(submitBtn) submitBtn.disabled=false;
   }
